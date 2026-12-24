@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Always Camp Two | A Warmachine Podcast</title>
+  <style>
+    :root {
+      --bg-dark: #0e130f;
+      --panel-bg: #18211a;
+      --olive: #3e522d;
+      --olive-light: #556f3e;
+      --brass: #eab308;
+      --brass-dark: #b45309;
+      --steel: #94a3b8;
+      --crimson: #ef4444;
+      --text-main: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 80% 10%, rgba(85, 111, 62, 0.22), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    /* Riveted Top Navigation */
+    header {
+      background: linear-gradient(180deg, #1d281f 0%, #121914 100%);
+      border-bottom: 3px solid var(--brass);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--brass);
+    }
+    .brand img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--brass);
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: var(--olive);
+      border-color: var(--brass);
+      color: #fde047;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 36px 20px; }
+
+    /* Hero Banner */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      background: linear-gradient(135deg, #1b261d 0%, #111712 100%);
+      border: 2px solid var(--olive-light);
+      border-left: 6px solid var(--brass);
+      border-radius: 14px;
+      padding: 36px;
+      margin-bottom: 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid var(--crimson);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 38px;
+      line-height: 1.15;
+      color: #fde047;
+      text-transform: uppercase;
+    }
+    .hero p { color: #cbd5e1; font-size: 16px; margin-bottom: 24px; }
+    .hero-mascot img {
+      width: 100%;
+      max-width: 340px;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.75));
+    }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brass), var(--brass-dark));
+      color: #0f172a;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: var(--olive);
+      color: #ffffff;
+      border: 1px solid var(--brass);
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Section & Card Grids */
+    .section { display: none; }
+    .section.active { display: block; }
+    h2.section-title {
+      color: var(--brass);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 2px solid var(--olive-light);
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid #2f3e32;
+      border-top: 3px solid var(--brass);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 { margin: 8px 0; color: #fde047; }
+    .meta { font-size: 12px; color: var(--steel); text-transform: uppercase; letter-spacing: 1px; }
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+      margin-bottom: 12px;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      background: #0e130f;
+      border: 1px solid var(--olive-light);
+      border-radius: 6px;
+      color: #fff;
+      font-family: inherit;
+    }
+    footer {
+      text-align: center;
+      padding: 28px;
+      border-top: 1px solid #263328;
+      color: var(--steel);
+      font-size: 13px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand" onclick="showPage('home')">
+      <img src="logo.png" alt="Always Camp Two Logo">
+      <div>
+        <div class="brand-title">Always Camp Two</div>
+        <div style="font-size:11px; color:#cbd5e1; letter-spacing:1.5px;">WARMACHINE PODCAST</div>
+      </div>
+    </a>
+    <nav>
+      <button class="active" onclick="showPage('home', this)">Home</button>
+      <button onclick="showPage('episodes', this)">Episodes</button>
+      <button onclick="showPage('youtube', this)">YouTube</button>
+      <button onclick="showPage('blog', this)">List Tech & Blog</button>
+      <button onclick="showPage('meta', this)">Meta & Events</button>
+      <button onclick="showPage('about', this)">About</button>
+      <button onclick="showPage('contact', this)">Contact</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- HOME PAGE -->
+    <div id="page-home" class="section active">
+      <div class="hero">
+        <div>
+          <span class="badge">New Episode Live</span>
+          <h1>Never Get Assassinated Again</h1>
+          <p>Competitive Warmachine tactics, Steamforged Games meta analysis, list tech, and tournament coverage from the Australian tabletop scene.</p>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="showPage('episodes')">Listen to Episodes</button>
+            <button class="btn-secondary" onclick="showPage('youtube')">Watch Battle Reports</button>
+          </div>
+        </div>
+        <div class="hero-mascot">
+          <img src="mascot.png" alt="Always Camp Two Warjack Mascot">
+        </div>
+      </div>
+
+      <h2 class="section-title">Featured Episode</h2>
+      <div class="card">
+        <div class="meta">Episode 01 • Meta Breakdown</div>
+        <h3>Welcome to Always Camp Two: Surviving the Clock &amp; Caster Kills</h3>
+        <p>We break down why leaving two focus on your warcaster wins tournaments, plus our top picks in the current Steamforged Games Warmachine meta.</p>
+        <!-- Replace src with your Spotify / Podbean / Buzzsprout embed link -->
+        <audio controls style="width:100%; margin-top:10px;">
+          <source src="episode1.mp3" type="audio/mpeg">
+          Your browser does not support the audio player.
+        </audio>
+      </div>
+    </div>
+
+    <!-- EPISODES PAGE -->
+    <div id="page-episodes" class="section">
+      <h2 class="section-title">Podcast Episodes</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="meta">Ep 02 • Faction Deep Dive</div>
+          <h3>Cracking High-ARM Bricks &amp; Scenario Pressure</h3>
+          <p>How to pace your feat turn and manage focus efficiency into heavy warjack lists.</p>
+          <audio controls style="width:100%;"><source src="episode2.mp3" type="audio/mpeg"></audio>
+        </div>
+        <div class="card">
+          <div class="meta">Ep 01 • Pilot</div>
+          <h3>Always Camp Two: Origins &amp; Aussie Meta</h3>
+          <p>Meet the hosts, our favorite Warmachine armies, and tournament prep tips.</p>
+          <audio controls style="width:100%;"><source src="episode1.mp3" type="audio/mpeg"></audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- YOUTUBE PAGE -->
+    <div id="page-youtube" class="section">
+      <h2 class="section-title">YouTube Videos &amp; Battle Reports</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="video-wrap">
+            <!-- Replace VIDEO_ID with your YouTube video ID -->
+            <iframe src="https://youtube.com" allowfullscreen></iframe>
+          </div>
+          <div class="meta">Battle Report • 100pts</div>
+          <h3>Live Streamed Tournament Match &amp; Commentary</h3>
+        </div>
+        <div class="card">
+          <div class="video-wrap">
+            <iframe src="https://youtube.com" allowfullscreen></iframe>
+          </div>
+          <div class="meta">Hobby &amp; Tactics</div>
+          <h3>Building Lists in the Warmachine App</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="page-blog" class="section">
+      <h2 class="section-title">Articles &amp; List Tech</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="meta">Tactics • 5 Min Read</div>
+          <h3>The Golden Rule of Focus Allocation</h3>
+          <p>A turn-by-turn checklist for knowing when to spend every point vs. camping two behind a wall.</p>
+          <button class="btn-secondary" style="margin-top:10px;">Read Article</button>
+        </div>
+        <div class="card">
+          <div class="meta">Tournament Recap</div>
+          <h3>Lessons from the Australian Super Series</h3>
+          <p>What the top tables played, key terrain takeaways, and pairing strategies.</p>
+          <button class="btn-secondary" style="margin-top:10px;">Read Article</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- META & EVENTS PAGE -->
+    <div id="page-meta" class="section">
+      <h2 class="section-title">Warmachine Resources &amp; Events</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Official Warmachine App &amp; Rules</h3>
+          <p>Access the latest Steamforged Games rules updates, command cards, and army builder.</p>
+          <a href="https://steamforged.com" target="_blank" class="btn-primary" style="display:inline-block; margin-top:8px;">Visit Steamforged</a>
+        </div>
+        <div class="card">
+          <h3>Tournament Standings &amp; Longshanks</h3>
+          <p>Find upcoming Australian Warmachine events, pairings, and series standings.</p>
+          <a href="https://longshanks.org" target="_blank" class="btn-primary" style="display:inline-block; margin-top:8px;">Open Longshanks</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="page-about" class="section">
+      <h2 class="section-title">About Always Camp Two</h2>
+      <div class="card">
+        <p><strong>Always Camp Two</strong> is a Warmachine podcast dedicated to the tabletop wargame by Steamforged Games. Whether you're assembling your first battlegroup or grinding clock rounds at competitive events, we bring tactical breakdowns, hobby talk, and plenty of banter.</p>
+        <p><strong>Why "Always Camp Two"?</strong> Because every Warmachine player knows the pain of spending that last focus point to boost a damage roll—only to get assassinated on the clap-back.</p>
+      </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="section">
+      <h2 class="section-title">Listener Mailbag &amp; Contact</h2>
+      <div class="card">
+        <p>Have a rules question, a spicy Warmachine list for us to review on air, or want to come on as a guest? Drop a message in the mailbag below.</p>
+        <form onsubmit="event.preventDefault(); alert('Message sent to the Always Camp Two mailbag!');">
+          <label>Your Name / Handle</label>
+          <input type="text" placeholder="e.g. Commander Coleman" required>
+          <label>Email or Discord Tag</label>
+          <input type="text" placeholder="name@example.com or @handle" required>
+          <label>Topic</label>
+          <select>
+            <option>Listener Mailbag Q&amp;A</option>
+            <option>List Review Submission</option>
+            <option>Guest / Collaboration</option>
+          </select>
+          <label>Message</label>
+          <textarea rows="4" placeholder="Paste your list or question here..." required></textarea>
+          <button type="submit" class="btn-primary">Send to Mailbag</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Always Camp Two Podcast • Unofficial fan podcast covering Warmachine by Steamforged Games.
+  </footer>
+
+  <script>
+    function showPage(pageId, btn) {
+      var sections = document.querySelectorAll('.section');
+      sections.forEach(function(sec) { sec.classList.remove('active'); });
+      document.getElementById('page-' + pageId).classList.add('active');
+
+      if (btn) {
+        var buttons = document.querySelectorAll('nav button');
+        buttons.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      }
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
