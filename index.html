@@ -25,7 +25,6 @@
       color: var(--text-main);
       line-height: 1.6;
     }
-    /* Riveted Top Navigation */
     header {
       background: linear-gradient(180deg, #1d281f 0%, #121914 100%);
       border-bottom: 3px solid var(--brass);
@@ -79,7 +78,6 @@
     }
     .container { max-width: 1080px; margin: 0 auto; padding: 36px 20px; }
 
-    /* Hero Banner */
     .hero {
       display: grid;
       grid-template-columns: 1.3fr 0.9fr;
@@ -151,7 +149,6 @@
       cursor: pointer;
     }
 
-    /* Section & Card Grids */
     .section { display: none; }
     .section.active { display: block; }
     h2.section-title {
@@ -172,25 +169,10 @@
       border: 1px solid #2f3e32;
       border-top: 3px solid var(--brass);
       border-radius: 10px;
-      padding: 20px;
+      padding: 24px;
     }
     .card h3 { margin: 8px 0; color: #fde047; }
     .meta { font-size: 12px; color: var(--steel); text-transform: uppercase; letter-spacing: 1px; }
-    .video-wrap {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 8px;
-      background: #000;
-      margin-bottom: 12px;
-    }
-    .video-wrap iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
-    }
     input, textarea, select {
       width: 100%;
       padding: 12px;
@@ -224,8 +206,8 @@
       <button class="active" onclick="showPage('home', this)">Home</button>
       <button onclick="showPage('episodes', this)">Episodes</button>
       <button onclick="showPage('youtube', this)">YouTube</button>
-      <button onclick="showPage('blog', this)">List Tech & Blog</button>
-      <button onclick="showPage('meta', this)">Meta & Events</button>
+      <button onclick="showPage('blog', this)">List Tech &amp; Blog</button>
+      <button onclick="showPage('meta', this)">Meta &amp; Events</button>
       <button onclick="showPage('about', this)">About</button>
       <button onclick="showPage('contact', this)">Contact</button>
     </nav>
@@ -236,12 +218,12 @@
     <div id="page-home" class="section active">
       <div class="hero">
         <div>
-          <span class="badge">New Episode Live</span>
+          <span class="badge">Launching Soon</span>
           <h1>Never Get Assassinated Again</h1>
           <p>Competitive Warmachine tactics, Steamforged Games meta analysis, list tech, and tournament coverage from the Australian tabletop scene.</p>
           <div class="btn-row">
-            <button class="btn-primary" onclick="showPage('episodes')">Listen to Episodes</button>
-            <button class="btn-secondary" onclick="showPage('youtube')">Watch Battle Reports</button>
+            <button class="btn-primary" onclick="showPage('episodes')">Episodes</button>
+            <button class="btn-secondary" onclick="showPage('contact')">Submit to Mailbag</button>
           </div>
         </div>
         <div class="hero-mascot">
@@ -249,76 +231,41 @@
         </div>
       </div>
 
-      <h2 class="section-title">Featured Episode</h2>
+      <h2 class="section-title">Latest Update</h2>
       <div class="card">
-        <div class="meta">Episode 01 • Meta Breakdown</div>
-        <h3>Welcome to Always Camp Two: Surviving the Clock &amp; Caster Kills</h3>
-        <p>We break down why leaving two focus on your warcaster wins tournaments, plus our top picks in the current Steamforged Games Warmachine meta.</p>
-        <!-- Replace src with your Spotify / Podbean / Buzzsprout embed link -->
-        <audio controls style="width:100%; margin-top:10px;">
-          <source src="episode1.mp3" type="audio/mpeg">
-          Your browser does not support the audio player.
-        </audio>
+        <div class="meta">Coming Soon</div>
+        <h3>Episode 01 Currently in Production</h3>
+        <p>We are gearing up for our debut broadcast covering Warmachine by Steamforged Games, list building, and the Australian competitive meta. Check back soon for our first episode drop!</p>
       </div>
     </div>
 
     <!-- EPISODES PAGE -->
     <div id="page-episodes" class="section">
       <h2 class="section-title">Podcast Episodes</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="meta">Ep 02 • Faction Deep Dive</div>
-          <h3>Cracking High-ARM Bricks &amp; Scenario Pressure</h3>
-          <p>How to pace your feat turn and manage focus efficiency into heavy warjack lists.</p>
-          <audio controls style="width:100%;"><source src="episode2.mp3" type="audio/mpeg"></audio>
-        </div>
-        <div class="card">
-          <div class="meta">Ep 01 • Pilot</div>
-          <h3>Always Camp Two: Origins &amp; Aussie Meta</h3>
-          <p>Meet the hosts, our favorite Warmachine armies, and tournament prep tips.</p>
-          <audio controls style="width:100%;"><source src="episode1.mp3" type="audio/mpeg"></audio>
-        </div>
+      <div class="card">
+        <div class="meta">Coming Soon</div>
+        <h3>Episodes Launching Soon</h3>
+        <p>No episodes have been released yet. Stay tuned for our debut episode covering Warmachine tactics, faction breakdowns, and Aussie tournament talk!</p>
       </div>
     </div>
 
     <!-- YOUTUBE PAGE -->
     <div id="page-youtube" class="section">
       <h2 class="section-title">YouTube Videos &amp; Battle Reports</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="video-wrap">
-            <!-- Replace VIDEO_ID with your YouTube video ID -->
-            <iframe src="https://youtube.com" allowfullscreen></iframe>
-          </div>
-          <div class="meta">Battle Report • 100pts</div>
-          <h3>Live Streamed Tournament Match &amp; Commentary</h3>
-        </div>
-        <div class="card">
-          <div class="video-wrap">
-            <iframe src="https://youtube.com" allowfullscreen></iframe>
-          </div>
-          <div class="meta">Hobby &amp; Tactics</div>
-          <h3>Building Lists in the Warmachine App</h3>
-        </div>
+      <div class="card">
+        <div class="meta">Coming Soon</div>
+        <h3>Videos &amp; Battle Reports Coming Soon</h3>
+        <p>Our YouTube battle reports, list breakdowns, and hobby streams are on the way. Check back soon!</p>
       </div>
     </div>
 
     <!-- BLOG PAGE -->
     <div id="page-blog" class="section">
       <h2 class="section-title">Articles &amp; List Tech</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="meta">Tactics • 5 Min Read</div>
-          <h3>The Golden Rule of Focus Allocation</h3>
-          <p>A turn-by-turn checklist for knowing when to spend every point vs. camping two behind a wall.</p>
-          <button class="btn-secondary" style="margin-top:10px;">Read Article</button>
-        </div>
-        <div class="card">
-          <div class="meta">Tournament Recap</div>
-          <h3>Lessons from the Australian Super Series</h3>
-          <p>What the top tables played, key terrain takeaways, and pairing strategies.</p>
-          <button class="btn-secondary" style="margin-top:10px;">Read Article</button>
-        </div>
+      <div class="card">
+        <div class="meta">Coming Soon</div>
+        <h3>Articles &amp; List Tech Coming Soon</h3>
+        <p>Written faction deep-dives, tournament recaps, and Warmachine army list breakdowns will be posted here soon.</p>
       </div>
     </div>
 
