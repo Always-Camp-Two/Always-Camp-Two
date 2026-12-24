@@ -173,6 +173,22 @@
     }
     .card h3 { margin: 8px 0; color: #fde047; }
     .meta { font-size: 12px; color: var(--steel); text-transform: uppercase; letter-spacing: 1px; }
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+      margin-bottom: 12px;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .blog-body { white-space: pre-line; color: #e2e8f0; margin-top: 12px; }
     input, textarea, select {
       width: 100%;
       padding: 12px;
@@ -196,7 +212,7 @@
 <body>
   <header>
     <a href="#" class="brand" onclick="showPage('home')">
-      <img src="logo.png" alt="Always Camp Two Logo">
+      <img src="logo.png" alt="Logo">
       <div>
         <div class="brand-title">Always Camp Two</div>
         <div style="font-size:11px; color:#cbd5e1; letter-spacing:1.5px;">WARMACHINE PODCAST</div>
@@ -206,136 +222,148 @@
       <button class="active" onclick="showPage('home', this)">Home</button>
       <button onclick="showPage('episodes', this)">Episodes</button>
       <button onclick="showPage('youtube', this)">YouTube</button>
-      <button onclick="showPage('blog', this)">List Tech &amp; Blog</button>
-      <button onclick="showPage('meta', this)">Meta &amp; Events</button>
+      <button onclick="showPage('blog', this)">Blog</button>
+      <button onclick="showPage('meta', this)">Meta</button>
       <button onclick="showPage('about', this)">About</button>
       <button onclick="showPage('contact', this)">Contact</button>
     </nav>
   </header>
 
   <div class="container">
-    <!-- HOME PAGE -->
     <div id="page-home" class="section active">
       <div class="hero">
         <div>
-          <span class="badge">Launching Soon</span>
+          <span class="badge">Live Feed</span>
           <h1>Never Get Assassinated Again</h1>
-          <p>Competitive Warmachine tactics, Steamforged Games meta analysis, list tech, and tournament coverage from the Australian tabletop scene.</p>
+          <p>Competitive Warmachine tactics, list tech, and Australian tournament coverage.</p>
           <div class="btn-row">
             <button class="btn-primary" onclick="showPage('episodes')">Episodes</button>
-            <button class="btn-secondary" onclick="showPage('contact')">Submit to Mailbag</button>
+            <button class="btn-secondary" onclick="showPage('contact')">Mailbag</button>
           </div>
         </div>
-        <div class="hero-mascot">
-          <img src="mascot.png" alt="Always Camp Two Warjack Mascot">
-        </div>
+        <div class="hero-mascot"><img src="mascot.png" alt="Mascot"></div>
       </div>
-
-      <h2 class="section-title">Latest Update</h2>
-      <div class="card">
-        <div class="meta">Coming Soon</div>
-        <h3>Episode 01 Currently in Production</h3>
-        <p>We are gearing up for our debut broadcast covering Warmachine by Steamforged Games, list building, and the Australian competitive meta. Check back soon for our first episode drop!</p>
-      </div>
+      <h2 class="section-title">Latest Drop</h2>
+      <div id="home-featured" class="card"><p>Loading...</p></div>
     </div>
 
-    <!-- EPISODES PAGE -->
     <div id="page-episodes" class="section">
-      <h2 class="section-title">Podcast Episodes</h2>
-      <div class="card">
-        <div class="meta">Coming Soon</div>
-        <h3>Episodes Launching Soon</h3>
-        <p>No episodes have been released yet. Stay tuned for our debut episode covering Warmachine tactics, faction breakdowns, and Aussie tournament talk!</p>
-      </div>
+      <h2 class="section-title">Episodes</h2>
+      <div id="episodes-grid" class="grid"><div class="card"><p>Loading...</p></div></div>
     </div>
 
-    <!-- YOUTUBE PAGE -->
     <div id="page-youtube" class="section">
-      <h2 class="section-title">YouTube Videos &amp; Battle Reports</h2>
-      <div class="card">
-        <div class="meta">Coming Soon</div>
-        <h3>Videos &amp; Battle Reports Coming Soon</h3>
-        <p>Our YouTube battle reports, list breakdowns, and hobby streams are on the way. Check back soon!</p>
-      </div>
+      <h2 class="section-title">YouTube</h2>
+      <div id="youtube-grid" class="grid"><div class="card"><p>Loading...</p></div></div>
     </div>
 
-    <!-- BLOG PAGE -->
     <div id="page-blog" class="section">
       <h2 class="section-title">Articles &amp; List Tech</h2>
-      <div class="card">
-        <div class="meta">Coming Soon</div>
-        <h3>Articles &amp; List Tech Coming Soon</h3>
-        <p>Written faction deep-dives, tournament recaps, and Warmachine army list breakdowns will be posted here soon.</p>
-      </div>
+      <div id="blog-grid" class="grid"><div class="card"><p>Loading...</p></div></div>
     </div>
 
-    <!-- META & EVENTS PAGE -->
     <div id="page-meta" class="section">
-      <h2 class="section-title">Warmachine Resources &amp; Events</h2>
+      <h2 class="section-title">Resources</h2>
       <div class="grid">
         <div class="card">
-          <h3>Official Warmachine App &amp; Rules</h3>
-          <p>Access the latest Steamforged Games rules updates, command cards, and army builder.</p>
-          <a href="https://steamforged.com" target="_blank" class="btn-primary" style="display:inline-block; margin-top:8px;">Visit Steamforged</a>
+          <h3>Warmachine Rules</h3>
+          <p>Official Steamforged Games app and updates.</p>
+          <a href="https://steamforged.com" target="_blank" class="btn-primary" style="display:inline-block;">Steamforged</a>
         </div>
         <div class="card">
-          <h3>Tournament Standings &amp; Longshanks</h3>
-          <p>Find upcoming Australian Warmachine events, pairings, and series standings.</p>
-          <a href="https://longshanks.org" target="_blank" class="btn-primary" style="display:inline-block; margin-top:8px;">Open Longshanks</a>
+          <h3>Events</h3>
+          <p>Australian tournament pairings and standings.</p>
+          <a href="https://longshanks.org" target="_blank" class="btn-primary" style="display:inline-block;">Longshanks</a>
         </div>
       </div>
     </div>
 
-    <!-- ABOUT PAGE -->
     <div id="page-about" class="section">
-      <h2 class="section-title">About Always Camp Two</h2>
+      <h2 class="section-title">About</h2>
       <div class="card">
-        <p><strong>Always Camp Two</strong> is a Warmachine podcast dedicated to the tabletop wargame by Steamforged Games. Whether you're assembling your first battlegroup or grinding clock rounds at competitive events, we bring tactical breakdowns, hobby talk, and plenty of banter.</p>
-        <p><strong>Why "Always Camp Two"?</strong> Because every Warmachine player knows the pain of spending that last focus point to boost a damage roll—only to get assassinated on the clap-back.</p>
+        <p><strong>Always Camp Two</strong> covers competitive Warmachine by Steamforged Games from the Australian tabletop scene.</p>
       </div>
     </div>
 
-    <!-- CONTACT PAGE -->
     <div id="page-contact" class="section">
-      <h2 class="section-title">Listener Mailbag &amp; Contact</h2>
+      <h2 class="section-title">Listener Mailbag</h2>
       <div class="card">
-        <p>Have a rules question, a spicy Warmachine list for us to review on air, or want to come on as a guest? Drop a message in the mailbag below.</p>
-        <form onsubmit="event.preventDefault(); alert('Message sent to the Always Camp Two mailbag!');">
-          <label>Your Name / Handle</label>
-          <input type="text" placeholder="e.g. Commander Coleman" required>
-          <label>Email or Discord Tag</label>
-          <input type="text" placeholder="name@example.com or @handle" required>
-          <label>Topic</label>
-          <select>
-            <option>Listener Mailbag Q&amp;A</option>
-            <option>List Review Submission</option>
-            <option>Guest / Collaboration</option>
-          </select>
-          <label>Message</label>
-          <textarea rows="4" placeholder="Paste your list or question here..." required></textarea>
-          <button type="submit" class="btn-primary">Send to Mailbag</button>
+        <form onsubmit="event.preventDefault(); alert('Sent to mailbag!');">
+          <label>Name</label><input type="text" required>
+          <label>Contact</label><input type="text" required>
+          <label>Message</label><textarea rows="4" required></textarea>
+          <button type="submit" class="btn-primary">Send</button>
         </form>
       </div>
     </div>
   </div>
 
-  <footer>
-    Always Camp Two Podcast • Unofficial fan podcast covering Warmachine by Steamforged Games.
-  </footer>
+  <footer>Always Camp Two Podcast • Unofficial Warmachine fan site.</footer>
 
   <script>
-    function showPage(pageId, btn) {
-      var sections = document.querySelectorAll('.section');
-      sections.forEach(function(sec) { sec.classList.remove('active'); });
-      document.getElementById('page-' + pageId).classList.add('active');
+    var SHEET_API = 'https://google.com';
 
+    function showPage(id, btn) {
+      document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+      document.getElementById('page-' + id).classList.add('active');
       if (btn) {
-        var buttons = document.querySelectorAll('nav button');
-        buttons.forEach(function(b) { b.classList.remove('active'); });
+        document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
         btn.classList.add('active');
       }
       window.scrollTo(0, 0);
     }
+
+    function makeCard(meta, title, body, embedHtml) {
+      var div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = '<div class="meta">' + meta + '</div><h3>' + title + '</h3><p>' + body + '</p>' + (embedHtml || '');
+      return div;
+    }
+
+    fetch(SHEET_API)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var epGrid = document.getElementById('episodes-grid');
+        var homeBox = document.getElementById('home-featured');
+        epGrid.innerHTML = '';
+        if (data.episodes && data.episodes.length) {
+          data.episodes.forEach(function(ep, i) {
+            var player = ep.at(3) ? '<iframe style="border-radius:12px;margin-top:10px" src="' + ep.at(3) + '" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>' : '';
+            epGrid.appendChild(makeCard(ep.at(0) || '', ep.at(1) || '', ep.at(2) || '', player));
+            if (i === 0) {
+              homeBox.innerHTML = '';
+              homeBox.appendChild(makeCard(ep.at(0) || '', ep.at(1) || '', ep.at(2) || '', player));
+            }
+          });
+        } else {
+          epGrid.appendChild(makeCard('Coming Soon', 'No Episodes Yet', 'Stay tuned for Episode 01!'));
+          homeBox.innerHTML = '<div class="meta">Coming Soon</div><h3>Episode 01 in Production</h3><p>Check back soon!</p>';
+        }
+
+        var ytGrid = document.getElementById('youtube-grid');
+        ytGrid.innerHTML = '';
+        if (data.youtube && data.youtube.length) {
+          data.youtube.forEach(function(vid) {
+            var frame = vid.at(2) ? '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-bottom:10px;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://youtube.com' + vid.at(2) + '" allowfullscreen></iframe></div>' : '';
+            ytGrid.appendChild(makeCard(vid.at(0) || '', vid.at(1) || '', vid.at(3) || '', frame));
+          });
+        } else {
+          ytGrid.appendChild(makeCard('Coming Soon', 'Videos Coming Soon', 'Battle reports and list breakdowns on the way.'));
+        }
+
+        var blogGrid = document.getElementById('blog-grid');
+        blogGrid.innerHTML = '';
+        if (data.blog && data.blog.length) {
+          data.blog.forEach(function(post) {
+            blogGrid.appendChild(makeCard(post.at(0) || '', post.at(1) || '', post.at(2) || ''));
+          });
+        } else {
+          blogGrid.appendChild(makeCard('Coming Soon', 'Articles Coming Soon', 'Faction deep-dives and tournament recaps coming soon.'));
+        }
+      })
+      .catch(function() {
+        document.getElementById('home-featured').innerHTML = '<p>Unable to load sheet feed right now.</p>';
+      });
   </script>
 </body>
 </html>
